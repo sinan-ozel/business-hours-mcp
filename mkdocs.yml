@@ -1,10 +1,10 @@
-site_name: <SERVER-NAME>
-site_description: ...
-site_author: <AUTHOR-NAME>
-site_url: https://<ORGANIZATION>.github.io/<SERVER-NAME>/
+site_name: business-hours-mcp
+site_description: MCP server for business hours - configured via environment variables
+site_author: Sinan Ozel
+site_url: https://sinan-ozel.github.io/business-hours-mcp/
 
-repo_name: <ORGANIZATION>/<SERVER-NAME>
-repo_url: https://github.com/<ORGANIZATION>/<SERVER-NAME>
+repo_name: sinan-ozel/business-hours-mcp
+repo_url: https://github.com/sinan-ozel/business-hours-mcp
 
 theme:
   name: material

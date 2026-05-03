@@ -14,6 +14,14 @@ services:
       start_period: 20s
     environment:
       - PYTHONUNBUFFERED=1
+      - TIMEZONE=America/New_York
+      - HOURS_MON=09:00-17:00
+      - HOURS_TUE=09:00-17:00
+      - HOURS_WED=09:00-17:00
+      - HOURS_THU=09:00-17:00
+      - HOURS_FRI=09:00-17:00
+      - HOURS_SAT=closed
+      - HOURS_SUN=closed
 
   test:
     build:
@@ -23,9 +31,18 @@ services:
     depends_on:
       mcp-server:
         condition: service_healthy
-    command: pytest --mcp-tools=http://mcp-server:8000 tests/
+    command: pytest --mcp-tools=http://mcp-server:8000 -vv tests/
     networks:
       - test-network
+    environment:
+      - TIMEZONE=America/New_York
+      - HOURS_MON=09:00-17:00
+      - HOURS_TUE=09:00-17:00
+      - HOURS_WED=09:00-17:00
+      - HOURS_THU=09:00-17:00
+      - HOURS_FRI=09:00-17:00
+      - HOURS_SAT=closed
+      - HOURS_SUN=closed
 
 networks:
   test-network:

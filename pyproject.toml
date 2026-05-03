@@ -3,46 +3,45 @@ requires = ["setuptools", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "<SERVER-NAME>"
-dynamic = ["version"]
-description = ""
+name = "business-hours-mcp"
+version = "0.2.0"
+description = "MCP server for business hours - configured via environment variables"
 readme = "README.md"
 authors = [
-    { name = "", email = "" },
+    { name = "Sinan Ozel", email = "coding@sinan.slmail.me" },
 ]
 license = "MIT"
-license-files = ["LICENSE"]
 dependencies = [
-    "fastmcp>=2.0.0",
+    "fastmcp>=3.2.4",
     "uvicorn>=0.30.0",
 ]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
-    "Operating System :: OS Independent"
+    "Operating System :: OS Independent",
 ]
 
 [project.optional-dependencies]
 test = [
-    "pytest>=7.0.0",             # For running tests
-    "pytest-cov>=3.0.0",         # For test coverage reporting
-    "pytest-depends>=1.0.1",     # For test dependency management
-    "pytest-mock>=3.14.0",       # For mocking in tests
-    "pytest-mcp-tools==0.2.1",   # For testing MCP tool endpoints
-    "httpx>=0.28.1",             # For HTTP calls in tests
+    "pytest>=7.0.0",
+    "pytest-cov>=3.0.0",
+    "pytest-depends>=1.0.1",
+    "pytest-mock>=3.14.0",
+    "pytest-mcp-tools==0.2.1",
+    "anyio>=4.0.0",
+    "httpx>=0.28.1",
 ]
 
 dev = [
-    "ruff>=0.12.11",             # For linting
-    "isort>=5.0.0",              # For sorting imports
-    "black>=24.0.0",             # For code formatting
-    "docformatter>=1.7.5",       # For formatting docstrings
+    "ruff>=0.12.11",
+    "isort>=5.0.0",
+    "black>=24.0.0",
+    "docformatter>=1.7.5",
 ]
 
 docs = [
-    "mkdocs-material>=9.0.0",           # Material theme for MkDocs
-    "mkdocstrings[python]>=0.24.0",     # API documentation from docstrings
-    "mike",                              # For versioned docs deployment
+    "mkdocs-material>=9.0.0",
+    "mkdocstrings[python]>=0.24.0",
+    "mike",
 ]
 
 publish = [
@@ -73,10 +72,7 @@ recursive = true
 where = ["."]
 include = ["server*"]
 
-[tool.setuptools.dynamic]
-version = { attr = "server.__version__" }
-
 [project.urls]
-Homepage = "https://github.com/<ORGANIZATION>/<SERVER-NAME>"
-Issues = "https://github.com/<ORGANIZATION>/<SERVER-NAME>/issues"
-Documentation = "https://<ORGANIZATION>.github.io/<SERVER-NAME>/"
+Homepage = "https://github.com/sinan-ozel/business-hours-mcp"
+Issues = "https://github.com/sinan-ozel/business-hours-mcp/issues"
+Documentation = "https://sinan-ozel.github.io/business-hours-mcp/"
